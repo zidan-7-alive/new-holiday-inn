@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>New Holiday Inn Restaurant — Savar (Concept Design)</title>
+  <meta name="description" content="New Holiday Inn Restaurant at Chowrongi Super Market (2nd floor), Savar. Budget fast food and Chinese eatery. Concept design awaiting owner approval.">
+  <meta name="theme-color" content="#12261F">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="New Holiday Inn Restaurant — Savar">
+  <meta property="og:description" content="Good food, fair price. Fast food and Chinese eatery at Shop 70/71, Chowrongi Super Market (2nd floor), Savar. Concept design.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Fraunces, Manrope, Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Minimal Header Overlay -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a href="#hero" class="brand" id="brand-home">
+        <span class="brand__title" data-i18n="brandShort">New Holiday Inn</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#set-menus" data-i18n="navSets">Set Menus</a>
+        <a href="#menu" data-i18n="navMenu">Full Menu</a>
+        <a href="#gallery" data-i18n="navSpace">Photo Spot</a>
+        <a href="#visit" data-i18n="navVisit">Visit</a>
+      </nav>
+
+      <div class="lang-toggle" role="group" aria-label="Language switcher" id="lang-toggle">
+        <button type="button" class="lang-toggle__btn is-active" data-set-lang="en" id="btn-lang-en" aria-pressed="true">EN</button>
+        <span class="lang-toggle__sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-toggle__btn" data-set-lang="bn" id="btn-lang-bn" aria-pressed="false" lang="bn">বাংলা</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. MINIMAL FULL-SCREEN HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          src="assets/hero-noodles.jpg"
+          alt=""
+          class="hero__photo"
+          fetchpriority="high"
+        >
+        <div class="hero__top-scrim"></div>
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="hero__content container">
+        <h1 class="hero__title" id="hero-title">
+          <span data-i18n="heroLine1">Good food,</span><br>
+          <span data-i18n="heroLine2">fair price.</span>
+        </h1>
+        <p class="hero__subtitle" data-i18n="heroSubtitle">Fast food &amp; Chinese in Savar</p>
+        <a href="#menu" class="hero__cta" id="hero-view-menu-btn" data-i18n="heroViewMenu">View menu</a>
+      </div>
+    </section>
+
+    <!-- 2. SET MENUS: SWIPEABLE SHOWCASE + BUDGET FILTER -->
+    <section class="sets-section" id="set-menus" aria-labelledby="sets-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <p class="eyebrow" data-i18n="setsEyebrow">01 / Set Menus</p>
+            <h2 class="section-title" id="sets-title" data-i18n="setsHeading">Pick by budget</h2>
+            <p class="section-lead" data-i18n="setsLead">Swipe through our confirmed set prices. Individual dish contents will be added once the owner shares the sheet.</p>
+          </div>
+
+          <div class="carousel-controls" aria-label="Carousel navigation">
+            <span class="carousel-counter" id="sets-counter" aria-live="polite">01 / 05</span>
+            <div class="carousel-arrows">
+              <button type="button" class="icon-btn" id="sets-prev" aria-label="Previous set menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+              </button>
+              <button type="button" class="icon-btn" id="sets-next" aria-label="Next set menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Budget Filter -->
+        <div class="filter-bar" role="group" aria-label="Filter set menus by budget" id="budget-filter">
+          <button type="button" class="filter-chip is-active" data-budget="all" id="filter-all" aria-pressed="true" data-i18n="filterAll">All sets</button>
+          <button type="button" class="filter-chip" data-budget="under260" id="filter-under260" aria-pressed="false" data-i18n="filterUnder260">Under Tk 260</button>
+          <button type="button" class="filter-chip" data-budget="under270" id="filter-under270" aria-pressed="false" data-i18n="filterUnder270">Up to Tk 265</button>
+          <button type="button" class="filter-chip" data-budget="from270" id="filter-from270" aria-pressed="false" data-i18n="filterFrom270">Tk 270 – 300</button>
+        </div>
+      </div>
+
+      <!-- Swipeable Track -->
+      <div class="sets-track" id="sets-track" tabindex="0" aria-label="Set menus showcase">
+        <!-- Rendered dynamically by app.js from verified supplied data -->
+      </div>
+
+      <div class="container">
+        <p class="sets-footnote" data-i18n="setsFootnote">Note: Set 5 is not listed in the supplied menu data. Confirm availability and exact set items when calling.</p>
+      </div>
+    </section>
+
+    <!-- 3. FULL MENU: WARM PAPER BAND + STICKY CATEGORY TABS -->
+    <section class="menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-head section-head--ink reveal">
+          <div class="section-head__text">
+            <p class="eyebrow eyebrow--chilli" data-i18n="menuEyebrow">02 / Full Menu</p>
+            <h2 class="section-title section-title--ink" id="menu-title" data-i18n="menuHeading">What’s on the board</h2>
+            <p class="section-lead section-lead--ink" data-i18n="menuLead">Only verified prices are shown below. No dishes or prices have been invented.</p>
+          </div>
+          <p class="menu-note-badge">
+            <span data-i18n="menuCurrencyNote">All prices in Bangladeshi Taka (Tk)</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Sticky Tab Strip -->
+      <div class="menu-tabs-wrap" id="menu-tabs-wrap">
+        <div class="container menu-tabs-inner">
+          <div class="menu-tabs" role="tablist" aria-label="Menu categories" id="menu-tablist">
+            <button type="button" class="menu-tab is-active" role="tab" aria-selected="true" aria-controls="panel-all" id="tab-all" data-category="all" data-i18n="tabAll">All</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-sets" id="tab-sets" data-category="sets" data-i18n="tabSets">Set Menus</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-burgers" id="tab-burgers" data-category="burgers" data-i18n="tabBurgers">Burgers</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-chinese" id="tab-chinese" data-category="chinese" data-i18n="tabChinese">Chinese</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-more" id="tab-more" data-category="more" data-i18n="tabMore">Drinks &amp; More</button>
+            <span class="menu-tab__indicator" id="tab-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container menu-panels" id="menu-panels">
+        <!-- Populated smoothly via app.js -->
+      </div>
+    </section>
+
+    <!-- 4. PHOTO SPOT & SWING: EDITORIAL GALLERY -->
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="gallery-grid">
+          <div class="gallery-intro reveal">
+            <p class="eyebrow" data-i18n="galleryEyebrow">03 / Photo Spot &amp; Swing</p>
+            <h2 class="section-title" id="gallery-title" data-i18n="galleryHeading">Stay a little longer</h2>
+            <p class="section-lead" data-i18n="galleryLead">A dedicated corner and swing for evening hangouts and photos. Every frame below is reserved for authentic photography from the restaurant.</p>
+
+            <div class="gallery-upload-tip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4"/>
+                <path d="M12 8h.01"/>
+              </svg>
+              <span data-i18n="galleryTip">Owner preview: tap any placeholder frame to drop a local photo and see how it fits.</span>
+            </div>
+          </div>
+
+          <!-- Editorial Frame A: Tall Swing Lead -->
+          <figure class="editorial-frame editorial-frame--swing reveal">
+            <div class="photo-slot photo-slot--tall" data-slot-id="IMG-09" role="button" tabindex="0" aria-label="Swing photo placeholder — tap to preview a local photo">
+              <img class="photo-slot__img" alt="" hidden>
+              <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+              <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+              <div class="photo-slot__content">
+                <svg class="photo-slot__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+                <span class="photo-slot__id">IMG-09 · 3:4</span>
+                <span class="photo-slot__label" data-i18n="slotSwingTitle">The Swing Corner</span>
+                <span class="photo-slot__hint" data-i18n="slotSwingHint">Vertical shot in evening lights</span>
+                <span class="photo-slot__action" data-i18n="tapToPreview">Preview photo</span>
+              </div>
+            </div>
+            <figcaption class="editorial-caption">
+              <span class="editorial-caption__num">01</span>
+              <span data-i18n="capSwing">Swing photo spot — pending owner photo</span>
+            </figcaption>
+          </figure>
+
+          <!-- Editorial Frame B: Wide Night Ambience -->
+          <figure class="editorial-frame editorial-frame--wide reveal">
+            <div class="photo-slot photo-slot--wide" data-slot-id="IMG-10" role="button" tabindex="0" aria-label="Dining room photo placeholder — tap to preview a local photo">
+              <img class="photo-slot__img" alt="" hidden>
+              <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+              <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+              <div class="photo-slot__content">
+                <svg class="photo-slot__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+                <span class="photo-slot__id">IMG-10 · 16:10</span>
+                <span class="photo-slot__label" data-i18n="slotAmbienceTitle">Seating &amp; Night Atmosphere</span>
+                <span class="photo-slot__hint" data-i18n="slotAmbienceHint">Wide view of tables during dinner rush</span>
+                <span class="photo-slot__action" data-i18n="tapToPreview">Preview photo</span>
+              </div>
+            </div>
+            <figcaption class="editorial-caption">
+              <span class="editorial-caption__num">02</span>
+              <span data-i18n="capAmbience">Main dining floor — pending owner photo</span>
+            </figcaption>
+          </figure>
+
+          <!-- Editorial Frame C & D: Staggered Duo -->
+          <div class="editorial-duo reveal">
+            <figure class="editorial-frame editorial-frame--backdrop">
+              <div class="photo-slot photo-slot--portrait" data-slot-id="IMG-11" role="button" tabindex="0" aria-label="Photo backdrop placeholder — tap to preview a local photo">
+                <img class="photo-slot__img" alt="" hidden>
+                <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+                <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+                <div class="photo-slot__content">
+                  <span class="photo-slot__id">IMG-11 · 4:5</span>
+                  <span class="photo-slot__label" data-i18n="slotBackdropTitle">Photo Wall</span>
+                  <span class="photo-slot__hint" data-i18n="slotBackdropHint">Close framing of backdrop wall</span>
+                  <span class="photo-slot__action" data-i18n="tapToPreview">Preview photo</span>
+                </div>
+              </div>
+              <figcaption class="editorial-caption">
+                <span class="editorial-caption__num">03</span>
+                <span data-i18n="capBackdrop">Photo wall — pending owner photo</span>
+              </figcaption>
+            </figure>
+
+            <figure class="editorial-frame editorial-frame--detail">
+              <div class="photo-slot photo-slot--square" data-slot-id="IMG-12" role="button" tabindex="0" aria-label="Table detail photo placeholder — tap to preview a local photo">
+                <img class="photo-slot__img" alt="" hidden>
+                <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+                <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+                <div class="photo-slot__content">
+                  <span class="photo-slot__id">IMG-12 · 1:1</span>
+                  <span class="photo-slot__label" data-i18n="slotDetailTitle">Table &amp; Lighting</span>
+                  <span class="photo-slot__hint" data-i18n="slotDetailHint">Warm lamp detail or signage</span>
+                  <span class="photo-slot__action" data-i18n="tapToPreview">Preview photo</span>
+                </div>
+              </div>
+              <figcaption class="editorial-caption">
+                <span class="editorial-caption__num">04</span>
+                <span data-i18n="capDetail">Lighting detail — pending owner photo</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VISIT: MAP, 2ND FLOOR DIRECTIONS, HOURS -->
+    <section class="visit-section" id="visit" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <p class="eyebrow" data-i18n="visitEyebrow">04 / Visit Us</p>
+            <h2 class="section-title" id="visit-title" data-i18n="visitHeading">Find us on the 2nd floor</h2>
+          </div>
+        </div>
+
+        <div class="visit-layout">
+          <!-- Map Card -->
+          <div class="map-panel reveal">
+            <div class="map-visual" id="map-visual" aria-label="Stylised location card for Chowrongi Super Market, Savar">
+              <div class="map-roads" aria-hidden="true">
+                <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" class="map-svg">
+                  <path d="M-20 135 L420 118" stroke="rgba(242,235,221,0.14)" stroke-width="18" fill="none"/>
+                  <path d="M196 -10 L212 280" stroke="rgba(242,235,221,0.14)" stroke-width="14" fill="none"/>
+                  <path d="M-20 205 L198 130 L420 212" stroke="rgba(242,235,221,0.08)" stroke-width="6" fill="none"/>
+                  <path d="M60 -10 L110 270" stroke="rgba(242,235,221,0.08)" stroke-width="5" fill="none"/>
+                  <path d="M300 -10 L325 270" stroke="rgba(242,235,221,0.08)" stroke-width="5" fill="none"/>
+                  <circle cx="204" cy="127" r="24" fill="#12261F" stroke="#C2A35F" stroke-width="2"/>
+                  <circle cx="204" cy="127" r="46" fill="none" stroke="rgba(194,163,95,0.45)" stroke-dasharray="4 6" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="map-pin-wrap">
+                <span class="map-pin" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                <span class="map-pin-label" data-i18n="mapPinLabel">Chowrongi Super Market · 2F</span>
+                <span class="map-pin-note" data-i18n="mapDisclaimer">Schematic map — exact map pin to be confirmed</span>
+              </div>
+            </div>
+
+            <div class="map-panel__body">
+              <address class="visit-address" id="address-text" data-i18n="fullAddress">Shop 70/71, Chowrongi Super Market (2nd floor), Savar</address>
+              <div class="map-actions">
+                <a href="https://www.google.com/maps/search/?api=1&query=Chowrongi+Super+Market+Savar+Bangladesh" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" id="open-maps-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/>
+                    <path d="M7 7h10v10"/>
+                  </svg>
+                  <span data-i18n="openMaps">Open in Google Maps</span>
+                </a>
+                <button type="button" class="btn btn--ghost btn--sm" id="copy-address-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                  </svg>
+                  <span data-i18n="copyAddress">Copy address</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Directions + Hours + Phone -->
+          <div class="visit-info">
+            <div class="info-block reveal">
+              <div class="info-block__head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 20h20"/>
+                  <path d="M5 20v-4h5v-4h5V8h4"/>
+                </svg>
+                <h3 data-i18n="directionsHeading">How to reach the 2nd floor</h3>
+              </div>
+              <ol class="steps-list">
+                <li>
+                  <span class="steps-list__num">01</span>
+                  <span data-i18n="dirStep1">Enter Chowrongi Super Market in Savar.</span>
+                </li>
+                <li>
+                  <span class="steps-list__num">02</span>
+                  <span data-i18n="dirStep2">Head up to the 2nd floor (exact stair or lift landmark to be confirmed).</span>
+                </li>
+                <li>
+                  <span class="steps-list__num">03</span>
+                  <span data-i18n="dirStep3">Look for Shop 70/71 — New Holiday Inn Restaurant.</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="info-block info-block--hours reveal">
+              <div class="info-block__head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <h3 data-i18n="hoursHeading">Opening hours</h3>
+              </div>
+              <p class="hours-pending" data-i18n="hoursPending">To be confirmed by the owner</p>
+              <p class="hours-note" data-i18n="hoursNote">We haven’t invented opening or closing times. Call before visiting to check today’s schedule.</p>
+            </div>
+
+            <div class="info-block reveal">
+              <div class="info-block__head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <h3 data-i18n="phoneHeading">Call directly</h3>
+              </div>
+              <div class="phone-row">
+                <a href="tel:+8801911290033" class="phone-number" id="visit-phone-link">+880 1911-290033</a>
+                <button type="button" class="btn btn--ghost btn--sm" id="copy-phone-btn" data-i18n="copyBtn">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="site-footer__name" data-i18n="brandFull">New Holiday Inn Restaurant</p>
+        <p class="site-footer__tagline" data-i18n="footerTagline">Good food, fair price</p>
+        <p class="site-footer__meta" data-i18n="fullAddress">Shop 70/71, Chowrongi Super Market (2nd floor), Savar</p>
+      </div>
+      <div class="site-footer__disclaimer">
+        <p class="disclaimer-tag" data-i18n="conceptLabel">Concept design</p>
+        <p data-i18n="footerDisclaimer">This website is an unapproved concept preview. Real food and venue photography, opening hours, item descriptions, Set 5 availability, and the Foodpanda store link are awaiting owner confirmation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. FIXED BOTTOM BAR: FLAT, THIN ICONS — HIDDEN UNTIL SCROLL -->
+  <nav class="bottom-bar" aria-label="Quick order actions" id="bottom-bar">
+    <div class="bottom-bar__inner">
+      <a href="tel:+8801911290033" class="bottom-bar__btn" id="bar-call">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span data-i18n="barCall">Call</span>
+      </a>
+
+      <a href="https://wa.me/8801911290033?text=Hello%20New%20Holiday%20Inn%20Restaurant%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="bottom-bar__btn" id="bar-whatsapp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span data-i18n="barWhatsApp">WhatsApp</span>
+      </a>
+
+      <button type="button" class="bottom-bar__btn" id="bar-foodpanda">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+          <path d="M3 6h18"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span data-i18n="barFoodpanda">Foodpanda</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Foodpanda Link Pending Sheet -->
+  <div class="modal-backdrop" id="fp-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fp-modal-title">
+      <div class="modal__head">
+        <h3 id="fp-modal-title" data-i18n="fpTitle">Foodpanda link pending</h3>
+        <button type="button" class="icon-btn icon-btn--dark" id="fp-close" aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="modal__body" data-i18n="fpBody">The official Foodpanda store URL has not been provided yet. Order directly by phone or WhatsApp, or open Foodpanda Bangladesh to search Savar.</p>
+      <div class="modal__actions">
+        <a href="tel:+8801911290033" class="btn btn--primary" data-i18n="fpCall">Call +880 1911-290033</a>
+        <a href="https://wa.me/8801911290033" target="_blank" rel="noopener noreferrer" class="btn btn--saffron" data-i18n="barWhatsApp">WhatsApp</a>
+        <a href="https://www.foodpanda.com.bd/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost-dark" data-i18n="fpOpenSite">Open Foodpanda.com.bd</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for local owner photo preview -->
+  <input type="file" id="photo-preview-input" accept="image/*" hidden>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

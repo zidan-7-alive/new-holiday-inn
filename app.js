@@ -14,11 +14,11 @@
 
   // Confirmed prices with matching demo photos and descriptions until owner sends final assets
   const SET_MENUS = [
-    { id: 'set-1', num: 1, price: 240, slotId: 'IMG-02', photo: 'assets/set-1.jpg', descKey: 'set1Desc', tagKey: 'tagLowest' },
-    { id: 'set-2', num: 2, price: 265, slotId: 'IMG-03', photo: 'assets/set-2.jpg', descKey: 'set2Desc', tagKey: null },
-    { id: 'set-3', num: 3, price: 260, slotId: 'IMG-04', photo: 'assets/set-3.jpg', descKey: 'set3Desc', tagKey: null },
-    { id: 'set-4', num: 4, price: 270, slotId: 'IMG-05', photo: 'assets/set-4.jpg', descKey: 'set4Desc', tagKey: null },
-    { id: 'set-6', num: 6, price: 300, slotId: 'IMG-06', photo: 'assets/set-6.jpg', descKey: 'set6Desc', tagKey: 'tagTopSet' }
+    { id: 'set-1', num: 1, price: 240, slotId: 'IMG-02', photo: 'assets/set-1.webp', descKey: 'set1Desc', tagKey: 'tagLowest' },
+    { id: 'set-2', num: 2, price: 265, slotId: 'IMG-03', photo: 'assets/set-2.webp', descKey: 'set2Desc', tagKey: null },
+    { id: 'set-3', num: 3, price: 260, slotId: 'IMG-04', photo: 'assets/set-3.webp', descKey: 'set3Desc', tagKey: null },
+    { id: 'set-4', num: 4, price: 270, slotId: 'IMG-05', photo: 'assets/set-4.webp', descKey: 'set4Desc', tagKey: null },
+    { id: 'set-6', num: 6, price: 300, slotId: 'IMG-06', photo: 'assets/set-6.webp', descKey: 'set6Desc', tagKey: 'tagTopSet' }
   ];
 
   const SPOTLIGHT_ITEMS = [
@@ -39,7 +39,7 @@
       category: 'chinese',
       price: 380,
       slotId: 'IMG-08',
-      photo: 'assets/hero-noodles.jpg',
+      photo: 'assets/hero-noodles.webp',
       reverse: true,
       nameKey: 'noodlesName',
       tagKey: 'noodlesTag',

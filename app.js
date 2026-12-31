@@ -126,7 +126,8 @@
 
       galleryEyebrow: '03 / Photo Spot & Swing',
       galleryHeading: 'Stay a little longer',
-      galleryLead: 'A dedicated corner and swing for evening hangouts and photos. Every frame below is reserved for authentic photography from the restaurant.',
+      galleryLead: 'A corner with a swing for evening hangouts and photos.',
+      gallerySoon: 'Photos coming soon',
       galleryTip: 'Owner preview: tap any placeholder frame to drop a local photo and see how it fits.',
       slotSwingTitle: 'The Swing Corner',
       slotSwingHint: 'Vertical shot in evening lights',
@@ -144,16 +145,16 @@
       visitEyebrow: '04 / Visit Us',
       visitHeading: 'Find us on the 2nd floor',
       mapPinLabel: 'Chowrongi Super Market · 2F',
-      mapDisclaimer: 'Schematic map — exact map pin to be confirmed',
+      mapDisclaimer: 'Schematic map',
       fullAddress: 'Shop 70/71, Chowrongi Super Market (2nd floor), Savar',
       openMaps: 'Open in Google Maps',
       copyAddress: 'Copy address',
       directionsHeading: 'How to reach the 2nd floor',
       dirStep1: 'Enter Chowrongi Super Market in Savar.',
-      dirStep2: 'Head up to the 2nd floor (exact stair or lift landmark to be confirmed).',
+      dirStep2: 'Head up to the 2nd floor.',
       dirStep3: 'Look for Shop 70/71 — New Holiday Inn Restaurant.',
       hoursHeading: 'Opening hours',
-      hoursPending: 'To be confirmed by the owner',
+      hoursPending: 'Call us for today’s hours',
       hoursNote: 'Call before visiting to check opening hours.',
       phoneHeading: 'Call directly',
       copyBtn: 'Copy',
@@ -250,7 +251,8 @@
 
       galleryEyebrow: '০৩ / ফটো স্পট ও দোলনা',
       galleryHeading: 'আরও একটু সময় কাটান',
-      galleryLead: 'সন্ধ্যার আড্ডা ও ছবির জন্য আলাদা কর্নার ও দোলনা। রেস্টুরেন্টের আসল ছবি পাওয়া গেলে নিচের ফ্রেমগুলোতে বসানো হবে।',
+      galleryLead: 'আড্ডা ও ছবি তোলার জন্য দোলনাসহ একটি কর্নার।',
+      gallerySoon: 'ছবি শীঘ্রই আসছে',
       galleryTip: 'মালিকের প্রিভিউ: যেকোনো প্লেসহোল্ডার ফ্রেমে ট্যাপ করে নিজের ছবি দিয়ে দেখে নিন।',
       slotSwingTitle: 'দোলনা কর্নার',
       slotSwingHint: 'রাতের আলোয় লম্বালম্বি ছবি',
@@ -268,16 +270,16 @@
       visitEyebrow: '০৪ / চলে আসুন',
       visitHeading: '২য় তলায় আমাদের ঠিকানা',
       mapPinLabel: 'চৌরঙ্গী সুপার মার্কেট · ২য় তলা',
-      mapDisclaimer: 'নমুনা ম্যাপ — সঠিক পিন মালিকের দ্বারা যাচাই বাকি',
+      mapDisclaimer: 'সাংকেতিক ম্যাপ',
       fullAddress: 'দোকান ৭০/৭১, চৌরঙ্গী সুপার মার্কেট (২য় তলা), সাভার',
       openMaps: 'গুগল ম্যাপে খুলুন',
       copyAddress: 'ঠিকানা কপি',
       directionsHeading: '২য় তলায় যাওয়ার নির্দেশনা',
       dirStep1: 'সাভারের চৌরঙ্গী সুপার মার্কেটে প্রবেশ করুন।',
-      dirStep2: '২য় তলায় উঠে যান (সিঁড়ি বা লিফটের নির্দিষ্ট ল্যান্ডমার্ক নিশ্চিত বাকি)।',
+      dirStep2: '২য় তলায় উঠুন।',
       dirStep3: 'দোকান ৭০/৭১ — নিউ হলিডে ইন রেস্টুরেন্ট খুঁজুন।',
       hoursHeading: 'খোলার সময়',
-      hoursPending: 'মালিকের কাছ থেকে নিশ্চিত করা বাকি',
+      hoursPending: 'আজকের সময় জানতে কল করুন',
       hoursNote: 'আসার আগে কল করে খোলার সময় জেনে নিন।',
       phoneHeading: 'সরাসরি কল করুন',
       copyBtn: 'কপি',
@@ -324,6 +326,8 @@
   const fpCloseBtn = document.getElementById('fp-close');
   const fileInput = document.getElementById('photo-preview-input');
   const toastEl = document.getElementById('toast');
+  const isOwner = new URLSearchParams(location.search).has('owner');
+  document.documentElement.classList.toggle('owner', isOwner);
 
   function toDigits(value) {
     const str = String(value);
@@ -780,8 +784,8 @@
       fpModal.hidden = true;
       fpOpenBtn.focus();
     }
-    fpOpenBtn.addEventListener('click', openFpModal);
-    fpCloseBtn.addEventListener('click', closeFpModal);
+    fpOpenBtn?.addEventListener('click', openFpModal);
+    fpCloseBtn?.addEventListener('click', closeFpModal);
     fpModal.addEventListener('click', (e) => {
       if (e.target === fpModal) closeFpModal();
     });
@@ -791,6 +795,7 @@
 
     // Click any photo placeholder to test locally with an owner photo
     function triggerSlotPicker(target) {
+      if (!isOwner) return;
       const slot = target.closest('.photo-slot[data-slot-id]');
       if (!slot) return;
       activePreviewSlot = slot.getAttribute('data-slot-id');

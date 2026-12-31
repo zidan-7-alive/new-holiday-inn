@@ -2111,3 +2111,14 @@ html[data-lang="bn"] .menu-group__label {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Public view: owner tools hidden. Add ?owner=1 to the link to see them. */
+.bottom-bar__btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.gallery-soon{padding:28px 16px;border:1px solid var(--accent);border-radius:2px;text-align:center;color:var(--light)}
+html.owner .gallery-soon{display:none}
+html:not(.owner) .gallery-upload-tip,
+html:not(.owner) .editorial-frame,
+html:not(.owner) .photo-slot__action,
+html:not(.owner) .photo-slot__hint,
+html:not(.owner) .photo-slot:not(.ledger-row__thumb) .photo-slot__id{display:none!important}
+html:not(.owner) .photo-slot{cursor:default}
